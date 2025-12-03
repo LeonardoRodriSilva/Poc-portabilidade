@@ -222,3 +222,33 @@ resource "aws_iam_role_policy" "eventbridge_step_functions" {
     ]
   })
 }
+
+resource "aws_iam_role_policy" "step_functions_self_invoke" {
+  name = "${var.project_name}-sfn-self-invoke-policy"
+  role = aws_iam_role.step_functions_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "states:StartExecution"
+        ]
+        Resource = [
+          aws_sfn_state_machine.portabilidade.arn
+        ]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "states:DescribeExecution",
+          "states:StopExecution"
+        ]
+        Resource = [
+          "${aws_sfn_state_machine.portabilidade.arn}:*"
+        ]
+      }
+    ]
+  })
+}
