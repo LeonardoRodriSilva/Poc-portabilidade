@@ -13,16 +13,15 @@ resource "aws_lambda_function" "validar_arquivo" {
   filename         = data.archive_file.lambda_zip.output_path
   function_name    = "POC_ValidarArquivo"
   role            = aws_iam_role.lambda_role.arn
-  handler         = var.lambda_handler  # lambda_function.lambda_handler
+  handler         = var.lambda_handler  
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
-  runtime         = var.lambda_runtime  # python3.11
+  runtime         = var.lambda_runtime  
   memory_size     = var.lambda_memory
   timeout         = var.lambda_timeout
 
   environment {
     variables = {
-      DYNAMODB_TABLE = var.dynamodb_table_name  # poc_portabilidade
-      AWS_REGION     = var.aws_region
+      DYNAMODB_TABLE = var.dynamodb_table_name 
       ENVIRONMENT    = var.environment
     }
   }
