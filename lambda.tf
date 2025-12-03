@@ -4,7 +4,7 @@ data "archive_file" "lambda_zip" {
   output_path = "${path.module}/lambda_function.zip"
 
   source {
-    content  = file("${path.module}/../lambda-python/lambda_function.py")  # ← Aponta pro seu arquivo!
+    content  = file("${path.module}/lambda-python/lambda_function.py") 
     filename = "lambda_function.py"
   }
 }
