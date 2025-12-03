@@ -5,7 +5,7 @@ from datetime import datetime
 import os
 
 # Pega o nome da tabela das variáveis de ambiente
-table_name = os.environ.get('DYNAMODB_TABLE', 'poc_portabilidade')
+table_name = os.environ.get('DYNAMODB_TABLE', 'poc-inss-portabilidade-dev')
 
 dynamodb = boto3.resource('dynamodb')
 table = dynamodb.Table(table_name)

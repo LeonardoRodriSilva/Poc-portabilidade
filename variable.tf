@@ -61,5 +61,5 @@ variable "max_concurrency" {
 variable "dynamodb_table_name" {
   description = "Nome da tabela DynamoDB"
   type        = string
-  default     = "poc_portabilidade"
+  default     = "poc-inss-portabilidade-dev"
 }
