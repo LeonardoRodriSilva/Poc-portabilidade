@@ -35,7 +35,7 @@ def lambda_handler(event, context):
         status = "APROVADO" if saldo > 200 else "REJEITADO_VALOR_BAIXO"
 
         table.put_item(Item={
-            'id_beneficio': id_beneficio,
+            'id_beneficios': id_beneficio,
             'banco_origem': bco_origem,
             'banco_destino': bco_destino,
             'saldo_devedor': saldo,
