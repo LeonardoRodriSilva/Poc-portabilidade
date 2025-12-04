@@ -12,10 +12,12 @@ import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.Map;
 
-@Slf4j  // ← Logger automático!
+@Slf4j
 public class PortabilidadeService {
 
     private static final BigDecimal VALOR_MINIMO = new BigDecimal("200.00");
+    private static final int EXPECTED_LINE_LENGTH = 30;
+
     private final DynamoDbClient dynamoDB;
     private final String tableName;
 
@@ -68,22 +70,28 @@ public class PortabilidadeService {
         }
     }
 
-    // Record (Java 14+)
     private record LinhaData(String id, String origem, String destino, String valor) {}
 
     private LinhaData parseLinha(String linha) {
-        if (linha.length() < 31) {
-            log.error("Linha com tamanho inválido: {} chars (esperado: 31+)", linha.length());
+        if (linha.length() != EXPECTED_LINE_LENGTH) {
+            log.error("Linha com tamanho inválido: {} chars (esperado: {}). Linha: '{}'",
+                    linha.length(), EXPECTED_LINE_LENGTH, linha);
             throw new IllegalArgumentException(
-                    String.format("Linha inválida: %d chars", linha.length())
+                    String.format("Linha inválida: %d chars (esperado: %d)", linha.length(), EXPECTED_LINE_LENGTH)
             );
         }
 
-        return new LinhaData(
-                linha.substring(1, 12).trim(),
-                linha.substring(12, 15).trim(),
-                linha.substring(15, 18).trim(),
-                linha.substring(18, 31).trim()
-        );
+        String id = linha.substring(1, 12).trim();
+        String origem = linha.substring(12, 15).trim();
+        String destino = linha.substring(15, 18).trim();
+        String valor = linha.substring(18, 30).trim();
+
+        if (id.isEmpty() || origem.isEmpty() || destino.isEmpty() || valor.isEmpty()) {
+            log.error("Campos vazios após parse - ID: '{}', Origem: '{}', Destino: '{}', Valor: '{}'",
+                    id, origem, destino, valor);
+            throw new IllegalArgumentException("Campos obrigatórios vazios na linha");
+        }
+
+        return new LinhaData(id, origem, destino, valor);
     }
 }
