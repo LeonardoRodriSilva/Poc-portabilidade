@@ -1,8 +1,9 @@
 resource "aws_s3_bucket" "entrada" {
-  bucket = "${var.bucket_name}-${data.aws_caller_identity.current.account_id}"
+  bucket = "${var.bucket_name}-${var.environment}-${data.aws_caller_identity.current.account_id}"
 
   tags = {
-    Name = "${var.project_name}-entrada"
+    Name        = "${var.project_name}-entrada-${var.environment}"
+    Environment = var.environment
   }
 }
 
