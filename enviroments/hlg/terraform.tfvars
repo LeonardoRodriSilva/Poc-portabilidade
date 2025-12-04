@@ -1,12 +1,12 @@
-# Configurações HLG - JAVA 21!
-aws_region          = "sa-east-1"  # ← Região diferente
+# terraform.tfvars (HLG)
+aws_region          = "sa-east-1"
 environment         = "hlg"
 project_name        = "poc-inss"
-lambda_runtime      = "java21"     # ← JAVA!
+lambda_runtime      = "java21"
 lambda_handler      = "com.portabilidade.ProcessLineHandler::handleRequest"
 lambda_memory       = 1024
 lambda_timeout      = 90
 dynamodb_table_name = "poc-inss-portabilidade-hlg"
-bucket_name         = "poc-inss-entrada"
+bucket_name         = "poc-inss-entrada-hlg-sa-east-1"  
 upload_prefix       = "upload/"
 max_concurrency     = 1000
