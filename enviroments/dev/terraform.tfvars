@@ -1,0 +1,12 @@
+# Configurações DEV
+aws_region          = "us-east-1"
+environment         = "dev"
+project_name        = "poc-inss"
+lambda_runtime      = "python3.11"
+lambda_handler      = "lambda_function.lambda_handler"
+lambda_memory       = 512
+lambda_timeout      = 60
+dynamodb_table_name = "poc-inss-portabilidade-dev"
+bucket_name         = "poc-inss-entrada"
+upload_prefix       = "upload/"
+max_concurrency     = 1000

@@ -1,7 +1,7 @@
 resource "aws_sfn_state_machine" "portabilidade" {
-  name     = "POC_Portabilidade"
+  name     = "${var.project_name}-portabilidade-${var.environment}"  
   role_arn = aws_iam_role.step_functions_role.arn
-  type     = "STANDARD"  # Precisa ser STANDARD para Distributed Map
+  type     = "STANDARD"
 
   definition = jsonencode({
     Comment = "POC Portabilidade - Leitura Paralela com Distributed Map"
@@ -11,7 +11,6 @@ resource "aws_sfn_state_machine" "portabilidade" {
         Type  = "Map"
         Label = "ProcessamentoPortabilidade"
 
-        # ItemReader - Lê CSV direto do S3!
         ItemReader = {
           Resource = "arn:aws:states:::s3:getObject"
           ReaderConfig = {
@@ -25,15 +24,14 @@ resource "aws_sfn_state_machine" "portabilidade" {
           }
         }
 
-        # ItemProcessor - Processa cada linha
         ItemProcessor = {
           ProcessorConfig = {
-            Mode          = "DISTRIBUTED"  # Distributed Map!
-            ExecutionType = "EXPRESS"      # Express para performance
+            Mode          = "DISTRIBUTED"
+            ExecutionType = "EXPRESS"
           }
-          StartAt = "Lambda Java"
+          StartAt = "ProcessarLinha"  # ← Nome melhor
           States = {
-            "Lambda Java" = {
+            "ProcessarLinha" = {
               Type     = "Task"
               Resource = aws_lambda_function.validar_arquivo.arn
               Retry = [
@@ -48,12 +46,12 @@ resource "aws_sfn_state_machine" "portabilidade" {
                 {
                   ErrorEquals = ["States.ALL"]
                   ResultPath  = "$.error"
-                  Next        = "Registrar Erro"
+                  Next        = "RegistrarErro"
                 }
               ]
               End = true
             }
-            "Registrar Erro" = {
+            "RegistrarErro" = {
               Type   = "Pass"
               Result = "Erro registrado no CloudWatch"
               End    = true
@@ -61,7 +59,7 @@ resource "aws_sfn_state_machine" "portabilidade" {
           }
         }
 
-        MaxConcurrency = var.max_concurrency  # 1000!
+        MaxConcurrency = var.max_concurrency
 
         End = true
       }
@@ -75,20 +73,21 @@ resource "aws_sfn_state_machine" "portabilidade" {
   }
 
   tracing_configuration {
-    enabled = true  # X-Ray tracing
+    enabled = true
   }
 
   tags = {
-    Name = "${var.project_name}-step-functions"
+    Name        = "${var.project_name}-step-functions-${var.environment}"
+    Environment = var.environment
   }
 }
 
-# CloudWatch Log Group para Step Functions
 resource "aws_cloudwatch_log_group" "step_functions_logs" {
   name              = "/aws/vendedlogs/states/${var.project_name}-${var.environment}"
-  retention_in_days = 7
+  retention_in_days = var.environment == "prd" ? 30 : 7
 
   tags = {
-    Name = "${var.project_name}-sfn-logs"
+    Name        = "${var.project_name}-sfn-logs-${var.environment}"
+    Environment = var.environment
   }
 }

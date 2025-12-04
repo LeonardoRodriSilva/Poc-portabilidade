@@ -1,6 +1,5 @@
-# Regra do EventBridge
 resource "aws_cloudwatch_event_rule" "gatilho_arquivo_portabilidade" {
-  name        = "GatilhoArquivoPortabilidade"
+  name        = "${var.project_name}-gatilho-${var.environment}" 
   description = "Trigger Step Functions quando arquivo é criado em ${var.upload_prefix}"
 
   event_pattern = jsonencode({
@@ -19,18 +18,17 @@ resource "aws_cloudwatch_event_rule" "gatilho_arquivo_portabilidade" {
   })
 
   tags = {
-    Name = "${var.project_name}-eventbridge-rule"
+    Name        = "${var.project_name}-eventbridge-rule-${var.environment}"
+    Environment = var.environment
   }
 }
 
-# Target - Invoca Step Functions
 resource "aws_cloudwatch_event_target" "step_functions_target" {
   rule      = aws_cloudwatch_event_rule.gatilho_arquivo_portabilidade.name
   target_id = "InvokeStepFunctions"
   arn       = aws_sfn_state_machine.portabilidade.arn
   role_arn  = aws_iam_role.eventbridge_role.arn
 
-  # Passa o evento completo para o Step Functions
   input_transformer {
     input_paths = {
       bucket = "$.detail.bucket.name"

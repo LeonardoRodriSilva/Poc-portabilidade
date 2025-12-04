@@ -1,5 +1,5 @@
 resource "aws_dynamodb_table" "portabilidade" {
-  name         = "${var.project_name}-portabilidade-${var.environment}"
+  name         = var.dynamodb_table_name 
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "id_beneficios"
 
@@ -8,7 +8,6 @@ resource "aws_dynamodb_table" "portabilidade" {
     type = "S"
   }
 
-  # GSI para consultar por banco de origem
   attribute {
     name = "banco_origem"
     type = "S"
@@ -26,18 +25,17 @@ resource "aws_dynamodb_table" "portabilidade" {
     projection_type = "ALL"
   }
 
-  # Backup automático
   point_in_time_recovery {
-    enabled = true
+    enabled = var.environment == "prd"  
   }
 
-  # TTL para limpeza automática (opcional)
   ttl {
     attribute_name = "ttl"
     enabled        = true
   }
 
   tags = {
-    Name = "${var.project_name}-dynamodb"
+    Name        = "${var.project_name}-dynamodb-${var.environment}"
+    Environment = var.environment
   }
 }

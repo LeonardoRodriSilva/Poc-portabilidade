@@ -1,13 +1,11 @@
 variable "aws_region" {
   description = "Região AWS"
   type        = string
-  default     = "us-east-1"
 }
 
 variable "environment" {
-  description = "Ambiente"
+  description = "Ambiente (dev, hlg, prd)"
   type        = string
-  default     = "dev"
 }
 
 variable "project_name" {
@@ -16,22 +14,10 @@ variable "project_name" {
   default     = "poc-inss"
 }
 
-variable "bucket_name" {
-  description = "Nome do bucket S3"
-  type        = string
-  default     = "poc-inss-entrada"
-}
-
-variable "upload_prefix" {
-  description = "Prefixo para upload de arquivos"
-  type        = string
-  default     = "upload/"
-}
-
 variable "lambda_runtime" {
   description = "Runtime da Lambda"
   type        = string
-  default     = "python3.12"
+  default     = "python3.11"
 }
 
 variable "lambda_handler" {
@@ -52,14 +38,25 @@ variable "lambda_timeout" {
   default     = 60
 }
 
-variable "max_concurrency" {
-  description = "Concorrência máxima do Distributed Map"
-  type        = number
-  default     = 1000
-}
-
 variable "dynamodb_table_name" {
   description = "Nome da tabela DynamoDB"
   type        = string
-  default     = "poc-inss-portabilidade-dev"
+}
+
+variable "bucket_name" {
+  description = "Nome do bucket S3"
+  type        = string
+  default     = "poc-inss-entrada"
+}
+
+variable "upload_prefix" {
+  description = "Prefixo para upload"
+  type        = string
+  default     = "upload/"
+}
+
+variable "max_concurrency" {
+  description = "Concorrência máxima"
+  type        = number
+  default     = 1000
 }
