@@ -1,5 +1,5 @@
 resource "aws_cloudwatch_event_rule" "gatilho_arquivo_portabilidade" {
-  name        = "${var.project_name}-gatilho-${var.environment}" 
+  name = "${var.project_name}-gatilho-${var.environment}"  
   description = "Trigger Step Functions quando arquivo é criado em ${var.upload_prefix}"
 
   event_pattern = jsonencode({

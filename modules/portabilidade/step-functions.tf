@@ -1,5 +1,5 @@
 resource "aws_sfn_state_machine" "portabilidade" {
-  name     = "${var.project_name}-portabilidade-${var.environment}"  
+  name = "${var.project_name}-portabilidade-${var.environment}"  
   role_arn = aws_iam_role.step_functions_role.arn
   type     = "STANDARD"
 

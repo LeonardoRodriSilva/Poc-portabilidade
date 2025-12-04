@@ -1,5 +1,5 @@
 resource "aws_dynamodb_table" "portabilidade" {
-  name         = var.dynamodb_table_name 
+  name = "${var.project_name}-portabilidade-${var.environment}"
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "id_beneficios"
 

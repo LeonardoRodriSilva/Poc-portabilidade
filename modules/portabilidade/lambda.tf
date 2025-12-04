@@ -31,7 +31,7 @@ data "archive_file" "lambda_java_zip" {
 
 resource "aws_lambda_function" "validar_arquivo" {
   filename         = local.is_python ? data.archive_file.lambda_python_zip[0].output_path : data.archive_file.lambda_java_zip[0].output_path
-  function_name    = "${var.project_name}-validar-arquivo-${var.environment}"
+  function_name = "${var.project_name}-validar-arquivo-${var.environment}"  
   role            = aws_iam_role.lambda_role.arn
   handler         = var.lambda_handler
   source_code_hash = local.is_python ? data.archive_file.lambda_python_zip[0].output_base64sha256 : data.archive_file.lambda_java_zip[0].output_base64sha256
