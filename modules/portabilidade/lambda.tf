@@ -17,7 +17,6 @@ data "archive_file" "lambda_python_zip" {
   }
 }
 
-# Usa JAR Java já compilado
 data "archive_file" "lambda_java_zip" {
   count = local.is_java ? 1 : 0
   
@@ -25,7 +24,7 @@ data "archive_file" "lambda_java_zip" {
   output_path = "${path.module}/lambda_function_java.zip"
 
   source {
-    content  = filebase64("${path.module}/../lambda-java/target/lambda-validar-arquivo.jar")
+    content  = filebase64("${path.module}/../lambda-java/untitled/build/libs/lambda-validar-arquivo.jar")  # ← ADICIONA "untitled"!
     filename = "lambda-validar-arquivo.jar"
   }
 }
