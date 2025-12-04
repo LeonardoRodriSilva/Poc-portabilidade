@@ -1,4 +1,4 @@
-ws_region          = "sa-east-1"
+aws_region          = "sa-east-1"
 environment         = "hlg"
 project_name        = "poc-inss"
 lambda_runtime      = "java21"
