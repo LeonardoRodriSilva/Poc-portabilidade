@@ -24,7 +24,7 @@ data "archive_file" "lambda_java_zip" {
   output_path = "${path.module}/lambda_function_java.zip"
 
   source {
-    content  = filebase64("${path.module}/../lambda-java/untitled/build/libs/lambda-validar-arquivo.jar")  # ← ADICIONA "untitled"!
+    content  = filebase64("${path.module}/../lambda-java/untitled/build/libs/lambda-validar-arquivo.jar")  
     filename = "lambda-validar-arquivo.jar"
   }
 }
