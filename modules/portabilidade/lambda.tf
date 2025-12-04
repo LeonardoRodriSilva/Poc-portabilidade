@@ -1,15 +1,16 @@
-# Decide qual código usar baseado no runtime
 locals {
   is_python = var.lambda_runtime == "python3.11"
-  is_java   = contains(["java17", "java21"], var.lambda_runtime)  # ← Suporta Java 17 e 21
+  is_java   = contains(["java17", "java21"], var.lambda_runtime)
+  
+  python_zip_path = "${path.module}/lambda_function_python.zip"
+  java_jar_path   = "${path.module}/../lambda-java/function/build/libs/lambda-validar-arquivo.jar"
 }
 
-# Empacota código Python
 data "archive_file" "lambda_python_zip" {
   count = local.is_python ? 1 : 0
   
   type        = "zip"
-  output_path = "${path.module}/lambda_function_python.zip"
+  output_path = local.python_zip_path
 
   source {
     content  = file("${path.module}/../lambda-python/lambda_function.py")
@@ -17,27 +18,15 @@ data "archive_file" "lambda_python_zip" {
   }
 }
 
-data "archive_file" "lambda_java_zip" {
-  count = local.is_java ? 1 : 0
-  
-  type        = "zip"
-  output_path = "${path.module}/lambda_function_java.zip"
-
-  source {
-    content  = filebase64("${path.module}/../lambda-java/function/build/libs/lambda-validar-arquivo.jar")  
-    filename = "lambda-validar-arquivo.jar"
-  }
-}
-
 resource "aws_lambda_function" "validar_arquivo" {
-  filename         = local.is_python ? data.archive_file.lambda_python_zip[0].output_path : data.archive_file.lambda_java_zip[0].output_path
-  function_name = "${var.project_name}-validar-arquivo-${var.environment}"  
-  role            = aws_iam_role.lambda_role.arn
-  handler         = var.lambda_handler
-  source_code_hash = local.is_python ? data.archive_file.lambda_python_zip[0].output_base64sha256 : data.archive_file.lambda_java_zip[0].output_base64sha256
-  runtime         = var.lambda_runtime  # ← java21
-  memory_size     = var.lambda_memory
-  timeout         = var.lambda_timeout
+  filename         = local.is_python ? data.archive_file.lambda_python_zip[0].output_path : local.java_jar_path
+  function_name    = "${var.project_name}-validar-arquivo-${var.environment}"  
+  role             = aws_iam_role.lambda_role.arn
+  handler          = var.lambda_handler
+  source_code_hash = local.is_python ? data.archive_file.lambda_python_zip[0].output_base64sha256 : filebase64sha256(local.java_jar_path)
+  runtime          = var.lambda_runtime
+  memory_size      = var.lambda_memory
+  timeout          = var.lambda_timeout
 
   environment {
     variables = {
@@ -50,7 +39,6 @@ resource "aws_lambda_function" "validar_arquivo" {
     mode = "Active"
   }
 
-  # SnapStart para Java (reduz cold start)
   dynamic "snap_start" {
     for_each = local.is_java ? [1] : []
     content {
