@@ -1,12 +1,11 @@
-# Configurações PRD - Mais recursos!
-aws_region          = "us-east-1"
+aws_region          = "us-west-2"
 environment         = "prd"
 project_name        = "poc-inss"
-lambda_runtime      = "python3.11"
-lambda_handler      = "lambda_function.lambda_handler"
+lambda_runtime      = "java21" 
+lambda_handler      = "com.portabilidade.ProcessLineHandler::handleRequest"
 lambda_memory       = 1024  
-lambda_timeout      = 120   
+lambda_timeout      = 120
 dynamodb_table_name = "poc-inss-portabilidade-prd"
-bucket_name         = "poc-inss-entrada-prd"
+bucket_name         = "poc-inss-entrada-prd-usw2"
 upload_prefix       = "upload/"
-max_concurrency     = 5000 
+max_concurrency     = 5000

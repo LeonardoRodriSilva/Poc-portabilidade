@@ -12,7 +12,7 @@ terraform {
     organization = "poc_portabilidade"
     
     workspaces {
-      name = "prd"  # ← Workspace PRD
+      name = "prd"  
     }
   }
 }
