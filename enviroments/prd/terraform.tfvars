@@ -7,6 +7,6 @@ lambda_handler      = "lambda_function.lambda_handler"
 lambda_memory       = 1024  
 lambda_timeout      = 120   
 dynamodb_table_name = "poc-inss-portabilidade-prd"
-bucket_name         = "poc-inss-entrada"
+bucket_name         = "poc-inss-entrada-prd"
 upload_prefix       = "upload/"
 max_concurrency     = 5000 
