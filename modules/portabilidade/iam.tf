@@ -1,7 +1,3 @@
-# ========================================
-# IAM ROLE PARA LAMBDA
-# ========================================
-
 resource "aws_iam_role" "lambda_role" {
   name = "${var.project_name}-lambda-role-${var.environment}"
 
@@ -19,19 +15,16 @@ resource "aws_iam_role" "lambda_role" {
   })
 }
 
-# Policy básica para CloudWatch Logs
 resource "aws_iam_role_policy_attachment" "lambda_logs" {
   role       = aws_iam_role.lambda_role.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
-# Policy para X-Ray
 resource "aws_iam_role_policy_attachment" "lambda_xray" {
   role       = aws_iam_role.lambda_role.name
   policy_arn = "arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess"
 }
 
-# Policy customizada para DynamoDB
 resource "aws_iam_role_policy" "lambda_dynamodb" {
   name = "${var.project_name}-lambda-dynamodb-policy"
   role = aws_iam_role.lambda_role.id
@@ -57,10 +50,6 @@ resource "aws_iam_role_policy" "lambda_dynamodb" {
   })
 }
 
-# ========================================
-# IAM ROLE PARA STEP FUNCTIONS
-# ========================================
-
 resource "aws_iam_role" "step_functions_role" {
   name = "${var.project_name}-sfn-role-${var.environment}"
 
@@ -78,7 +67,6 @@ resource "aws_iam_role" "step_functions_role" {
   })
 }
 
-# Policy para Step Functions acessar S3 (ItemReader)
 resource "aws_iam_role_policy" "step_functions_s3" {
   name = "${var.project_name}-sfn-s3-policy"
   role = aws_iam_role.step_functions_role.id
@@ -101,7 +89,6 @@ resource "aws_iam_role_policy" "step_functions_s3" {
   })
 }
 
-# Policy para Step Functions invocar Lambda
 resource "aws_iam_role_policy" "step_functions_lambda" {
   name = "${var.project_name}-sfn-lambda-policy"
   role = aws_iam_role.step_functions_role.id
@@ -123,7 +110,6 @@ resource "aws_iam_role_policy" "step_functions_lambda" {
   })
 }
 
-# Policy para Step Functions criar execuções distribuídas (Distributed Map)
 resource "aws_iam_role_policy" "step_functions_distributed_map" {
   name = "${var.project_name}-sfn-distributed-map-policy"
   role = aws_iam_role.step_functions_role.id
@@ -155,7 +141,6 @@ resource "aws_iam_role_policy" "step_functions_distributed_map" {
   })
 }
 
-# Policy para CloudWatch Logs (Step Functions)
 resource "aws_iam_role_policy" "step_functions_logs" {
   name = "${var.project_name}-sfn-logs-policy"
   role = aws_iam_role.step_functions_role.id
@@ -180,10 +165,6 @@ resource "aws_iam_role_policy" "step_functions_logs" {
     ]
   })
 }
-
-# ========================================
-# IAM ROLE PARA EVENTBRIDGE
-# ========================================
 
 resource "aws_iam_role" "eventbridge_role" {
   name = "${var.project_name}-eventbridge-role-${var.environment}"

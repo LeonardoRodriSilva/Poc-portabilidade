@@ -8,7 +8,6 @@ terraform {
     }
   }
 
-  # Backend do Terraform Cloud
   cloud {
     organization = "poc_portabilidade"
     
@@ -18,7 +17,6 @@ terraform {
   }
 }
 
-# Declara as variáveis que vêm do terraform.tfvars
 variable "aws_region" {
   type = string
 }
@@ -63,7 +61,6 @@ variable "max_concurrency" {
   type = number
 }
 
-# Provider AWS
 provider "aws" {
   region = var.aws_region
 
@@ -76,7 +73,6 @@ provider "aws" {
   }
 }
 
-# Módulo
 module "portabilidade" {
   source = "../../modules/portabilidade"
 
@@ -93,7 +89,6 @@ module "portabilidade" {
   max_concurrency     = var.max_concurrency
 }
 
-# Outputs
 output "summary" {
   description = "Resumo da infraestrutura DEV"
   value       = module.portabilidade.summary
