@@ -8,7 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 
-@Slf4j  // ← Lombok cria o logger automaticamente!
+@Slf4j  
 public class ProcessLineHandler implements RequestHandler<Map<String, String>, ProcessResult> {
 
     private final PortabilidadeService service;
